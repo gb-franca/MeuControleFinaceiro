@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Painel pessoal para acompanhar fluxo de caixa, metas e independência financeira.">
+  <meta name="theme-color" content="#0b132b">
+  <title>Meu Financeiro</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+
+<body>
+  <a class="pular-conteudo" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <div class="app-shell">
+    <aside class="barra-lateral" aria-label="Navegação principal">
+      <div class="marca">
+        <span class="marca__simbolo" aria-hidden="true">MF</span>
+        <span>
+          <strong>Meu Financeiro</strong>
+          <small>Painel pessoal</small>
+        </span>
+      </div>
+
+      <nav class="navegacao">
+        <a class="navegacao__link ativo" href="#inicio"><span aria-hidden="true">⌂</span> Visão geral</a>
+        <a class="navegacao__link" href="#planejamento"><span aria-hidden="true">◎</span> Planejamento</a>
+        <a class="navegacao__link" href="#movimentacoes"><span aria-hidden="true">↕</span> Movimentações</a>
+        <a class="navegacao__link" href="#metas"><span aria-hidden="true">◇</span> Metas</a>
+        <a class="navegacao__link" href="#configuracoes"><span aria-hidden="true">⚙</span> Configurações</a>
+      </nav>
+
+      <div class="barra-lateral__rodape">
+        <span class="indicador-local" aria-hidden="true"></span>
+        <p>
+          <strong>Dados neste dispositivo</strong>
+          <small id="status-salvamento">Preparando armazenamento…</small>
+        </p>
+      </div>
+    </aside>
+
+    <div class="area-principal">
+      <header class="topo">
+        <p class="topo__saudacao">Seu dinheiro, com clareza.</p>
+        <div class="topo__acoes" aria-label="Ações de dados">
+          <button class="botao botao--secundario" id="botao-exportar" type="button">Exportar backup</button>
+          <label class="botao botao--secundario" for="arquivo-importacao">Importar</label>
+          <input class="visualmente-oculto" id="arquivo-importacao" type="file" accept="application/json,.json">
+        </div>
+      </header>
+
+      <main id="conteudo-principal">
+        <section class="boas-vindas" id="inicio" aria-labelledby="titulo-pagina">
+          <div>
+            <p class="rotulo">VISÃO GERAL</p>
+            <h1 id="titulo-pagina">Seu mês em perspectiva</h1>
+            <p id="texto-periodo">Acompanhe o que entrou, o que saiu e o que está construindo.</p>
+          </div>
+          <div class="boas-vindas__acoes">
+            <label class="campo-periodo" for="filtro-mes">
+              <span>Período</span>
+              <input id="filtro-mes" type="month">
+            </label>
+            <button class="botao botao--primario" id="abrir-movimentacao" type="button">+ Nova movimentação</button>
+          </div>
+        </section>
+
+        <section class="grade-resumo" aria-label="Resumo financeiro do período">
+          <article class="cartao-resumo cartao-resumo--receita">
+            <div class="cartao-resumo__topo"><span>Entradas</span><span class="icone-resumo" aria-hidden="true">↙</span></div>
+            <strong id="total-entradas">R$ 0,00</strong>
+            <small id="comparacao-entradas">Receitas no período</small>
+          </article>
+          <article class="cartao-resumo cartao-resumo--saida">
+            <div class="cartao-resumo__topo"><span>Saídas</span><span class="icone-resumo" aria-hidden="true">↗</span></div>
+            <strong id="total-saidas">R$ 0,00</strong>
+            <small id="comparacao-saidas">Despesas e aportes</small>
+          </article>
+          <article class="cartao-resumo cartao-resumo--saldo">
+            <div class="cartao-resumo__topo"><span>Saldo livre</span><span class="icone-resumo" aria-hidden="true">=</span></div>
+            <strong id="saldo-livre">R$ 0,00</strong>
+            <small id="comparacao-saldo">Disponível após as saídas</small>
+          </article>
+          <article class="cartao-resumo cartao-resumo--poupanca">
+            <div class="cartao-resumo__topo"><span>Taxa de poupança</span><span class="icone-resumo" aria-hidden="true">%</span></div>
+            <strong id="taxa-poupanca">0%</strong>
+            <small id="comparacao-poupanca">Meta pessoal: 40%</small>
+          </article>
+        </section>
+
+        <section class="grade-diagnostico" id="planejamento" aria-label="Diagnóstico financeiro">
+          <article class="painel painel--saude">
+            <div class="painel__cabecalho">
+              <div><p class="rotulo">DIAGNÓSTICO</p><h2>Saúde financeira</h2></div>
+              <span class="selo">Atualizado ao salvar</span>
+            </div>
+            <div class="saude-conteudo">
+              <div class="anel" id="anel-poupanca" role="img" aria-label="Taxa de poupança de 0%">
+                <div class="anel__centro"><strong id="taxa-poupanca-destaque">0%</strong><span>poupado</span></div>
+              </div>
+              <dl class="metricas-saude">
+                <div><dt>Margem de segurança</dt><dd id="margem-seguranca">0 meses</dd></div>
+                <div><dt>Comprometimento futuro</dt><dd id="comprometimento-futuro">0%</dd></div>
+                <div><dt>Cobertura por renda passiva</dt><dd id="cobertura-passiva">0%</dd></div>
+                <div><dt>Número da independência</dt><dd id="numero-independencia">R$ 0,00</dd></div>
+              </dl>
+            </div>
+            <details class="como-calculamos">
+              <summary>Como estes números são calculados</summary>
+              <dl>
+                <div><dt>Margem de segurança</dt><dd>Reserva de emergência dividida pelas despesas do mês.</dd></div>
+                <div><dt>Comprometimento futuro</dt><dd>Parcelas mensais divididas pela renda do período.</dd></div>
+                <div><dt>Cobertura passiva</dt><dd>Renda passiva estimada dividida pelas despesas mensais.</dd></div>
+                <div><dt>Número da independência</dt><dd>Patrimônio estimado para cobrir as despesas com o juro real informado.</dd></div>
+              </dl>
+            </details>
+          </article>
+
+          <article class="painel painel--alertas">
+            <div class="painel__cabecalho"><div><p class="rotulo">PRÓXIMOS PASSOS</p><h2>Leituras do mês</h2></div></div>
+            <div class="lista-alertas" id="lista-alertas" aria-live="polite"></div>
+          </article>
+        </section>
+
+        <section class="painel" aria-labelledby="titulo-potes">
+          <div class="painel__cabecalho painel__cabecalho--responsivo">
+            <div><p class="rotulo">SEU PLANO COMO ESTAGIÁRIO</p><h2 id="titulo-potes">Controle hoje, liberdade amanhã</h2></div>
+            <p class="painel__apoio">Percentuais sobre a renda do mês. Você pode ajustá-los no planejamento.</p>
+          </div>
+          <div class="perfil-potes">
+            <strong>Seu objetivo atual</strong>
+            <p>Aproveitar a fase com poucos compromissos para criar o hábito de registrar gastos, curtir com limite e guardar dinheiro todos os meses.</p>
+          </div>
+          <div class="rotina-financeira" aria-label="Rotina financeira sugerida">
+            <div><strong>Quando receber</strong><span>Separe primeiro a parcela de Reserva e futuro.</span></div>
+            <div><strong>Durante o mês</strong><span>Registre até os pequenos gastos para enxergar seus hábitos.</span></div>
+            <div><strong>No fechamento</strong><span>Compare planejado e realizado sem culpa; ajuste o próximo mês.</span></div>
+          </div>
+          <div class="grade-potes" id="grade-potes"></div>
+        </section>
+
+        <section class="painel" id="movimentacoes" aria-labelledby="titulo-movimentacoes">
+          <div class="painel__cabecalho painel__cabecalho--responsivo">
+            <div><p class="rotulo">FLUXO DE CAIXA</p><h2 id="titulo-movimentacoes">Movimentações do período</h2></div>
+            <div class="filtros-transacoes">
+              <label class="campo-busca">
+                <span class="visualmente-oculto">Buscar movimentação</span>
+                <input id="busca-transacoes" type="search" placeholder="Buscar descrição">
+              </label>
+              <label class="campo-filtro">
+                <span class="visualmente-oculto">Filtrar por tipo</span>
+                <select id="filtro-tipo">
+                  <option value="todos">Todos os tipos</option>
+                  <option value="receita">Receitas</option>
+                  <option value="despesa">Despesas</option>
+                  <option value="aporte">Aportes</option>
+                </select>
+              </label>
+              <button class="botao botao--compacto botao--primario" id="abrir-movimentacao-secundario" type="button">+ Adicionar</button>
+            </div>
+          </div>
+          <div class="tabela-container">
+            <table>
+              <thead><tr><th scope="col">Data</th><th scope="col">Descrição</th><th scope="col">Pote</th><th scope="col">Valor</th><th scope="col"><span class="visualmente-oculto">Ações</span></th></tr></thead>
+              <tbody id="corpo-transacoes"></tbody>
+            </table>
+            <div class="estado-vazio" id="transacoes-vazio">
+              <span aria-hidden="true">↕</span><strong id="transacoes-vazio-titulo">Nenhuma movimentação neste mês</strong><p id="transacoes-vazio-texto">Registre uma receita, despesa ou aporte para começar.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="grade-inferior">
+          <section class="painel" id="metas" aria-labelledby="titulo-metas">
+            <div class="painel__cabecalho">
+              <div><p class="rotulo">METAS CARIMBADAS</p><h2 id="titulo-metas">Objetivos em andamento</h2></div>
+              <button class="botao-icone" id="abrir-meta" type="button" aria-label="Adicionar meta">+</button>
+            </div>
+            <div class="lista-metas" id="lista-metas"></div>
+            <div class="estado-vazio estado-vazio--compacto" id="metas-vazio"><strong>Seu próximo objetivo começa aqui.</strong><p>Crie uma meta com valor e prazo definidos.</p></div>
+          </section>
+
+          <section class="painel" id="configuracoes" aria-labelledby="titulo-configuracoes">
+            <div class="painel__cabecalho"><div><p class="rotulo">PLANEJAMENTO</p><h2 id="titulo-configuracoes">Dados para o planejamento</h2></div></div>
+            <div class="explicacao-planejamento">
+              <strong>Para que serve?</strong>
+              <p>Estes valores não criam movimentações. Eles alimentam os indicadores de segurança, parcelas e independência financeira.</p>
+            </div>
+            <form id="form-configuracoes" class="formulario formulario--configuracoes">
+              <label><span>Patrimônio investido</span><small>Base da renda passiva</small><div class="campo-monetario"><span>R$</span><input id="patrimonio-investido" name="patrimonio" type="number" min="0" step="0.01" required></div></label>
+              <label><span>Reserva de emergência</span><small>Base da margem de segurança</small><div class="campo-monetario"><span>R$</span><input id="reserva-emergencia" name="reserva" type="number" min="0" step="0.01" required></div></label>
+              <label><span>Parcelas futuras por mês</span><small>Compromissos já assumidos</small><div class="campo-monetario"><span>R$</span><input id="parcelas-futuras" name="parcelas" type="number" min="0" step="0.01" required></div></label>
+              <label><span>Juro real anual</span><small>Retorno acima da inflação</small><div class="campo-monetario campo-monetario--sufixo"><input id="taxa-juros" name="taxa" type="number" min="0" max="100" step="0.1" required><span>%</span></div></label>
+              <details class="configuracao-potes">
+                <summary>Personalizar percentuais dos potes</summary>
+                <p>Os percentuais representam a divisão desejada da sua renda e precisam somar 100%.</p>
+                <div class="grade-limites-potes">
+                  <label><span>Compromissos fixos</span><div class="campo-monetario campo-monetario--sufixo"><input id="limite-essenciais" name="limite_essenciais" type="number" min="0" max="100" step="1" required><span>%</span></div></label>
+                  <label><span>Dia a dia</span><div class="campo-monetario campo-monetario--sufixo"><input id="limite-cotidiano" name="limite_cotidiano" type="number" min="0" max="100" step="1" required><span>%</span></div></label>
+                  <label><span>Reserva e futuro</span><div class="campo-monetario campo-monetario--sufixo"><input id="limite-liberdade" name="limite_liberdade" type="number" min="0" max="100" step="1" required><span>%</span></div></label>
+                  <label><span>Namoro e lazer</span><div class="campo-monetario campo-monetario--sufixo"><input id="limite-lazer" name="limite_lazer" type="number" min="0" max="100" step="1" required><span>%</span></div></label>
+                  <label><span>Educação e carreira</span><div class="campo-monetario campo-monetario--sufixo"><input id="limite-educacao" name="limite_educacao" type="number" min="0" max="100" step="1" required><span>%</span></div></label>
+                  <label><span>Metas pessoais</span><div class="campo-monetario campo-monetario--sufixo"><input id="limite-projetos" name="limite_projetos" type="number" min="0" max="100" step="1" required><span>%</span></div></label>
+                </div>
+                <output id="total-limites-potes" class="total-limites-potes">Total: 100%</output>
+              </details>
+              <button class="botao botao--secundario botao--largura-total" type="submit">Salvar dados do planejamento</button>
+            </form>
+          </section>
+        </div>
+      </main>
+
+      <footer class="rodape-pagina"><p>Feito para decisões melhores, um mês de cada vez.</p><p>Os dados ficam somente no seu navegador.</p></footer>
+    </div>
+  </div>
+
+  <dialog class="modal" id="modal-movimentacao">
+    <form class="modal__conteudo formulario" id="form-movimentacao" method="dialog">
+      <div class="modal__cabecalho"><div><p class="rotulo">FLUXO DE CAIXA</p><h2 id="titulo-modal-movimentacao">Nova movimentação</h2></div><button class="botao-fechar" type="button" data-fechar-modal="modal-movimentacao" aria-label="Fechar">×</button></div>
+      <label><span>Tipo</span><select id="tipo-movimentacao" name="tipo" required><option value="receita">Receita</option><option value="despesa">Despesa</option><option value="aporte">Reserva / investimento</option></select></label>
+      <label><span>Descrição</span><input name="descricao" type="text" maxlength="80" placeholder="Ex.: Academia, celular, saída ou bolsa" required></label>
+      <div class="formulario__linha">
+        <label><span>Valor</span><div class="campo-monetario"><span>R$</span><input name="valor" type="number" min="0.01" step="0.01" placeholder="0,00" required></div></label>
+        <label><span>Data</span><input id="data-movimentacao" name="data" type="date" required></label>
+      </div>
+      <label id="grupo-pote"><span>Pote</span><select id="pote-movimentacao" name="pote" required></select></label>
+      <div class="modal__acoes"><button class="botao botao--secundario" type="button" data-fechar-modal="modal-movimentacao">Cancelar</button><button class="botao botao--primario" id="salvar-movimentacao" type="submit">Salvar movimentação</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="modal-meta">
+    <form class="modal__conteudo formulario" id="form-meta" method="dialog">
+      <div class="modal__cabecalho"><div><p class="rotulo">PLANEJAMENTO</p><h2 id="titulo-modal-meta">Nova meta</h2></div><button class="botao-fechar" type="button" data-fechar-modal="modal-meta" aria-label="Fechar">×</button></div>
+      <label><span>Nome da meta</span><input name="nome" type="text" maxlength="60" placeholder="Ex.: Reserva de emergência" required></label>
+      <div class="formulario__linha">
+        <label><span>Valor atual</span><div class="campo-monetario"><span>R$</span><input name="atual" type="number" min="0" step="0.01" value="0" required></div></label>
+        <label><span>Valor alvo</span><div class="campo-monetario"><span>R$</span><input name="alvo" type="number" min="0.01" step="0.01" required></div></label>
+      </div>
+      <label><span>Prazo</span><input name="prazo" type="month" required></label>
+      <div class="modal__acoes"><button class="botao botao--secundario" type="button" data-fechar-modal="modal-meta">Cancelar</button><button class="botao botao--primario" id="salvar-meta" type="submit">Criar meta</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
